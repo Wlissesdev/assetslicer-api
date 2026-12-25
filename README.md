@@ -32,9 +32,10 @@ Toda a lógica de processamento de imagem usa **OpenCV** e **NumPy** e roda inte
 - Descarte automático de células vazias (sem contornos detectados).
 - Conversão automática da imagem para o formato com canal alfa (BGRA), aceitando entrada em escala de cinza, BGR ou BGRA.
 - Empacotamento dos assets em ZIP em memória e resposta via streaming, com `prefix_row_col.png` como padrão de nomenclatura.
-- Validação do tipo de arquivo enviado (precisa ser uma imagem).
-- Tratamento de erros com respostas HTTP apropriadas (imagem inválida ou nenhum asset encontrado).
-- CORS liberado para todas as origens.
+- Validação de PNG/JPEG por assinatura real e limites de 10 MiB/16 milhões de pixels.
+- Limites de grade, tolerância, erosão, padding e prefixo de arquivo.
+- Concorrência limitada e rate limit básico por IP.
+- CORS por origens exatas via `ASSETSLICER_ALLOWED_ORIGINS`.
 - Endpoint de verificação de saúde `GET /health`.
 - Configuração de deploy para o Render (`render.yaml`) e `Procfile` para plataformas do tipo Heroku.
 
@@ -76,6 +77,16 @@ A API ficará disponível em `http://localhost:8000/`. Os principais endpoints s
 
 - `POST /process` — envia a imagem e os parâmetros do fatiamento; retorna o ZIP.
 - `GET /health` — verifica se o serviço está no ar.
+
+## 🔐 Segurança
+
+Consulte [`SECURITY.md`](./SECURITY.md). Para acesso a partir de outro domínio, configure `ASSETSLICER_ALLOWED_ORIGINS` com a origem exata do frontend, sem curingas.
+
+## 🧪 Testes
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## 📄 Licença
 
